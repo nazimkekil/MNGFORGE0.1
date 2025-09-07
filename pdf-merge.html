@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>PDF Merge - MNFORGE.PDF</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234285f4;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%231a73e8;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%231557b0;stop-opacity:1' /%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23grad)'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-size='18' font-weight='bold' fill='white' font-family='Arial, sans-serif'%3EMNFORGE.PDF%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Common Header will be loaded here -->
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="tool-page">
+            <div class="container">
+                <div class="tool-header">
+                    <div class="tool-title-section">
+                        <div class="tool-icon-large">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="tool-title-content">
+                            <h1>PDF Merge</h1>
+                            <p>Combine multiple PDF files into a single PDF</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-workspace">
+                    <div class="workspace-panel">
+                        <div class="panel-header">
+                            <h3>PDF Dosyalarını Yükle</h3>
+                            <div class="supported-formats">
+                                <span class="format-tag">PDF</span>
+                            </div>
+                        </div>
+
+                        <div class="dropzone" id="dropzone">
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <h4>PDF dosyalarını buraya sürükleyin</h4>
+                                <p>veya dosya seçmek için tıklayın</p>
+                                <div class="file-size-info">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                    <span>Maksimum dosya boyutu: 100MB</span>
+                                </div>
+                            </div>
+                            <input type="file" id="fileInput" multiple accept=".pdf" style="display: none;">
+                        </div>
+
+                        <div class="file-list" id="fileList" style="display: none;">
+                            <h4>Seçilen PDF Dosyaları</h4>
+                            <div class="file-items" id="fileItems"></div>
+                            <div class="file-order-controls">
+                                <button class="btn btn-secondary" id="sortByName">
+                                    <i class="fa-solid fa-sort-alpha-down"></i>
+                                    <span>İsme Göre Sırala</span>
+                                </button>
+                                <button class="btn btn-secondary" id="sortBySize">
+                                    <i class="fa-solid fa-sort-amount-down"></i>
+                                    <span>Boyuta Göre Sırala</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-actions">
+                            <button class="btn btn-primary" id="mergeBtn" disabled>
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>PDF'leri Birleştir</span>
+                            </button>
+                            <button class="btn btn-secondary" id="clearBtn">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>Temizle</span>
+                            </button>
+                        </div>
+
+                        <div class="progress-section" id="progressSection" style="display: none;">
+                            <div class="progress-header">
+                                <span id="progressMessage">Birleştiriliyor...</span>
+                                <span class="progress-percentage" id="progressPercentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-section" id="resultSection" style="display: none;">
+                            <div class="result-header">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <h4>Birleştirme Tamamlandı!</h4>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn btn-primary" id="downloadBtn">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Birleştirilmiş PDF'yi İndir</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workspace-info">
+                        <div class="info-card">
+                            <h4>Nasıl Çalışır?</h4>
+                            <div class="info-steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>PDF Dosyalarını Yükle</h5>
+                                        <p>Birleştirmek istediğiniz PDF dosyalarını seçin</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Sıralama</h5>
+                                        <p>Dosyaları istediğiniz sıraya göre düzenleyin</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>Birleştir</h5>
+                                        <p>PDF'leri tek dosyada birleştirin ve indirin</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <!-- Conversion Steps -->
+            <div class="footer-section">
+                <h3>PDF Birleştirme İçin:</h3>
+                <div class="conversion-steps">
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fa-solid fa-upload"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>PDF dosyalarınızı yükleyin</h4>
+                            <p>Birleştirmek istediğiniz PDF dosyalarını seçin veya sürükleyip bırakın. Sınırsız sayıda dosya ekleyebilirsiniz.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fa-solid fa-sort"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Dosya sıralamasını ayarlayın</h4>
+                            <p>Dosyaları istediğiniz sıraya göre düzenleyin. Sürükle-bırak ile kolayca sıralayabilirsiniz.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Birleştirilmiş PDF'i indirin</h4>
+                            <p>Hazır olduğunda tek bir PDF dosyası olarak indirin! Güvenli ve hızlı işlem.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="footer-section">
+                <h3>Özellikler</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-alt"></i>
+                        </div>
+                        <h4>Güvenli</h4>
+                        <p>Dosyalarınız güvenli ve gizli kalır</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4>Hızlı</h4>
+                        <p>Anında birleştirme işlemi</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-mobile-alt"></i>
+                        </div>
+                        <h4>Mobil Uyumlu</h4>
+                        <p>Her cihazdan erişim</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <h4>Bulut Tabanlı</h4>
+                        <p>İstediğiniz yerden erişin</p>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Common Footer will be loaded here -->
+
+    <script src="load-common.js"></script>
+    <script src="script.js"></script>
+    <script src="pdf-merge.js"></script>
+</body>
+</html>

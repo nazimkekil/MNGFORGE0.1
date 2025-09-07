@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>PDF'den Word'e Dönüştür - MNFORGE.PDF</title>
+    <meta name="description" content="PDF dosyalarınızı Word belgelerine dönüştürün. Güvenli, hızlı ve ücretsiz PDF'den Word'e dönüştürücü.">
+    <meta name="keywords" content="pdf word dönüştürücü, pdf'den word'e, pdf to word, word dönüştürücü, pdf belge dönüştürme">
+    <meta name="author" content="MNFORGE.PDF">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="PDF'den Word'e Dönüştür - MNFORGE.PDF">
+    <meta property="og:description" content="PDF dosyalarınızı Word belgelerine dönüştürün. Güvenli, hızlı ve ücretsiz PDF'den Word'e dönüştürücü.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mnforge.com/convert-from-pdf.html">
+    <meta property="og:image" content="https://mnforge.com/assets/og-image.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF'den Word'e Dönüştür - MNFORGE.PDF">
+    <meta name="twitter:description" content="PDF dosyalarınızı Word belgelerine dönüştürün. Güvenli, hızlı ve ücretsiz PDF'den Word'e dönüştürücü.">
+    <meta name="twitter:image" content="https://mnforge.com/assets/twitter-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234285f4;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%231a73e8;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%231557b0;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23grad)'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-size='18' font-weight='bold' fill='white' font-family='Arial, sans-serif'%3EMNFORGE.PDF%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MNFORGE.PDF - PDF'den Word'e Dönüştür",
+        "description": "PDF dosyalarınızı Word belgelerine dönüştürün",
+        "url": "https://mnforge.com/convert-from-pdf.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TRY"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "MNFORGE.PDF"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Mobile Hamburger Menu (Left) -->
+            <div class="nav-controls mobile-only">
+                <button class="nav-menu-toggle" id="mobileMenuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Logo (Center on mobile, Left on desktop) -->
+            <div class="nav-brand">
+                <a href="index.html" class="nav-brand-link">
+                    <div class="brand-logo">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="50%" stop-color="#764ba2"/>
+                                <stop offset="100%" stop-color="#f093fb"/>
+                            </linearGradient>
+                            <filter id="navGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+                                <feOffset in="blur" dx="0" dy="0" result="offsetBlur"/>
+                                <feFlood flood-color="#667eea" flood-opacity="0.6" result="floodColor"/>
+                                <feComposite in="floodColor" in2="offsetBlur" operator="in" result="colorBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="colorBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="url(#navGrad)" filter="url(#navGlow)"></rect>
+                        <rect x="8" y="8" width="24" height="24" rx="3" fill="white"></rect>
+                        <rect x="11" y="11" width="18" height="2" fill="#e0e0e0"></rect>
+                        <rect x="11" y="15" width="18" height="2" fill="#e0e0e0"></rect>
+                        <rect x="11" y="19" width="12" height="2" fill="#e0e0e0"></rect>
+                        <text x="20" y="28" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#333" text-anchor="middle">PDF</text>
+                    </svg>
+                    </div>
+                    <span class="brand-name">MNFORGE.PDF</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Navigation Menu -->
+            <div class="nav-menu desktop-only" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="convert-to-pdf.html" class="nav-link">
+                            <i class="fa-solid fa-file-export"></i>
+                            <span data-tr="PDF'ye Dönüştür" data-en="Convert to PDF">PDF'ye Dönüştür</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="convert-from-pdf.html" class="nav-link active">
+                            <i class="fa-solid fa-file-import"></i>
+                            <span data-tr="PDF'den Word'e" data-en="PDF to Word">PDF'den Word'e</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pdf-merge.html" class="nav-link">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-tr="PDF Birleştir" data-en="Merge PDF">PDF Birleştir</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-ellipsis-h"></i>
+                            <span data-tr="Daha Fazla" data-en="More Tools">Daha Fazla</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">
+                                <span data-tr="PDF Sıkıştırma" data-en="PDF Compress">PDF Sıkıştırma</span>
+                                <small data-tr="Yakında" data-en="Coming Soon">Yakında</small>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span data-tr="PDF OCR" data-en="PDF OCR">PDF OCR</span>
+                                <small data-tr="Yakında" data-en="Coming Soon">Yakında</small>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span data-tr="PDF Bölme" data-en="PDF Split">PDF Split</span>
+                                <small data-tr="Yakında" data-en="Coming Soon">Yakında</small>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span data-tr="PDF Koruması" data-en="PDF Protection">PDF Koruması</span>
+                                <small data-tr="Yakında" data-en="Coming Soon">Yakında</small>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Right Controls -->
+            <div class="nav-controls">
+                <!-- Theme Toggle -->
+                <div class="theme-toggle-container">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                        <div class="toggle-track">
+                            <div class="toggle-thumb">
+                                <i class="fa-solid fa-sun sun-icon"></i>
+                                <i class="fa-solid fa-moon moon-icon"></i>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-header">
+                <h2 data-tr="PDF Araçları" data-en="PDF Tools">PDF Araçları</h2>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="tool-categories">
+                <!-- Converters -->
+                <div class="category">
+                    <h3 class="category-title" data-tr="Dönüştürücüler" data-en="Converters">Dönüştürücüler</h3>
+                    <div class="tool-grid">
+                        <a href="convert-to-pdf.html" class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h4 data-tr="PDF'ye Dönüştür" data-en="Convert to PDF">PDF'ye Dönüştür</h4>
+                                <p data-tr="Word, Excel, PowerPoint, JPG → PDF" data-en="Word, Excel, PowerPoint, JPG → PDF">Word, Excel, PowerPoint, JPG → PDF</p>
+                            </div>
+                            <div class="tool-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </a>
+                        
+                        <a href="convert-from-pdf.html" class="tool-card active">
+                            <div class="tool-icon">
+                                <i class="fa-solid fa-file-word"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h4 data-tr="PDF'den Word'e" data-en="PDF to Word">PDF'den Word'e</h4>
+                                <p data-tr="PDF → Word, Excel, JPG, TXT" data-en="PDF → Word, Excel, JPG, TXT">PDF → Word, Excel, JPG, TXT</p>
+                            </div>
+                            <div class="tool-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- PDF Tools -->
+                <div class="category">
+                    <h3 class="category-title" data-tr="PDF Araçları" data-en="PDF Tools">PDF Araçları</h3>
+                    <div class="tool-grid">
+                        <a href="pdf-merge.html" class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h4 data-tr="PDF Birleştir" data-en="Merge PDF">PDF Birleştir</h4>
+                                <p data-tr="Birden fazla PDF'yi birleştir" data-en="Merge multiple PDFs">Birden fazla PDF'yi birleştir</p>
+                            </div>
+                            <div class="tool-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="tool-card coming-soon" data-tooltip="Yakında">
+                            <div class="tool-icon">
+                                <i class="fa-solid fa-compress"></i>
+                            </div>
+                            <div class="tool-info">
+                                <h4 data-tr="PDF Sıkıştırma" data-en="PDF Compress">PDF Sıkıştırma</h4>
+                                <p data-tr="PDF dosya boyutunu küçült" data-en="Reduce PDF file size">PDF dosya boyutunu küçült</p>
+                            </div>
+                            <div class="tool-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Tool Header -->
+        <section class="tool-header">
+            <div class="container">
+                <div class="tool-header-content">
+                    <div class="tool-icon">
+                        <i class="fa-solid fa-file-word"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h1 data-tr="PDF'den Word'e Dönüştür" data-en="Convert PDF to Word">PDF'den Word'e Dönüştür</h1>
+                        <p data-tr="PDF dosyalarınızı düzenlenebilir Word belgelerine dönüştürün" data-en="Convert your PDF files to editable Word documents">PDF dosyalarınızı düzenlenebilir Word belgelerine dönüştürün</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool Workspace -->
+        <section class="tool-workspace">
+            <div class="container">
+                <div class="workspace-panel">
+                    <!-- Dropzone -->
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-content">
+                            <div class="dropzone-icon">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <h3 data-tr="PDF Dosyalarınızı Buraya Sürükleyin" data-en="Drag your PDF files here">PDF Dosyalarınızı Buraya Sürükleyin</h3>
+                            <p data-tr="veya dosya seçmek için tıklayın" data-en="or click to select files">veya dosya seçmek için tıklayın</p>
+                            <input type="file" id="fileInput" multiple accept=".pdf" style="display: none;">
+                        </div>
+                    </div>
+
+                    <!-- Panel Actions -->
+                    <div class="panel-actions">
+                        <button class="btn btn-primary" id="selectFilesBtn">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span data-tr="PDF Dosya Seç" data-en="Select PDF Files">PDF Dosya Seç</span>
+                        </button>
+                        <button class="btn btn-secondary" id="clearFilesBtn" disabled>
+                            <i class="fa-solid fa-trash"></i>
+                            <span data-tr="Temizle" data-en="Clear">Temizle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Files -->
+                <div class="selected-files" id="selectedFiles" style="display: none;">
+                    <h3 data-tr="Seçilen Dosyalar" data-en="Selected Files">Seçilen Dosyalar</h3>
+                    <div class="file-list" id="fileList"></div>
+                </div>
+
+                <!-- Convert Button -->
+                <div class="convert-section" id="convertSection" style="display: none;">
+                    <button class="btn btn-large btn-primary" id="convertBtn">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span data-tr="Word'e Dönüştür" data-en="Convert to Word">Word'e Dönüştür</span>
+                    </button>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-header">
+                        <h3 data-tr="Dönüştürme İşlemi" data-en="Conversion Process">Dönüştürme İşlemi</h3>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <div class="result-header">
+                        <h3 data-tr="Dönüştürme Tamamlandı" data-en="Conversion Completed">Dönüştürme Tamamlandı</h3>
+                        <button class="btn btn-primary" id="downloadBtn">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-tr="Word Dosyasını İndir" data-en="Download Word File">Word Dosyasını İndir</span>
+                        </button>
+                    </div>
+                    <div class="result-files" id="resultFiles"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title" data-tr="Neden MNFORGE.PDF?" data-en="Why MNFORGE.PDF?">Neden MNFORGE.PDF?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 data-tr="Hızlı Dönüştürme" data-en="Fast Conversion">Hızlı Dönüştürme</h3>
+                        <p data-tr="PDF dosyalarınızı saniyeler içinde Word belgelerine dönüştürün" data-en="Convert your PDF files to Word documents in seconds">PDF dosyalarınızı saniyeler içinde Word belgelerine dönüştürün</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-edit"></i>
+                        </div>
+                        <h3 data-tr="Düzenlenebilir Metin" data-en="Editable Text">Düzenlenebilir Metin</h3>
+                        <p data-tr="Dönüştürülen Word belgelerinde metinleri kolayca düzenleyebilirsiniz" data-en="Easily edit text in converted Word documents">Dönüştürülen Word belgelerinde metinleri kolayca düzenleyebilirsiniz</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-alt"></i>
+                        </div>
+                        <h3 data-tr="Güvenli İşlem" data-en="Secure Process">Güvenli İşlem</h3>
+                        <p data-tr="Dosyalarınız güvenli bir şekilde işlenir ve otomatik olarak silinir" data-en="Your files are processed securely and automatically deleted">Dosyalarınız güvenli bir şekilde işlenir ve otomatik olarak silinir</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="brand-logo">
+                            <svg viewBox="0 0 40 40" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#667eea"/>
+                                        <stop offset="50%" stop-color="#764ba2"/>
+                                        <stop offset="100%" stop-color="#f093fb"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="2" y="2" width="36" height="36" rx="8" fill="url(#footerGrad)"></rect>
+                                <rect x="8" y="8" width="24" height="24" rx="3" fill="white"></rect>
+                                <rect x="11" y="11" width="18" height="2" fill="#e0e0e0"></rect>
+                                <rect x="11" y="15" width="18" height="2" fill="#e0e0e0"></rect>
+                                <rect x="11" y="19" width="12" height="2" fill="#e0e0e0"></rect>
+                                <text x="20" y="28" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#333" text-anchor="middle">PDF</text>
+                            </svg>
+                        </div>
+                        <span class="brand-name">MNFORGE.PDF</span>
+                    </div>
+                    <p data-tr="PDF'den Word'e dönüştürme ile dosyalarınızı güvenle düzenleyin" data-en="Convert your files from PDF to Word securely">PDF'den Word'e dönüştürme ile dosyalarınızı güvenle düzenleyin</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-tr="Desteklenen Formatlar" data-en="Supported Formats">Desteklenen Formatlar</h4>
+                    <p>PDF → Word (.docx)</p>
+                    <p>PDF → Word (.doc)</p>
+                    <p data-tr="Tüm PDF türleri" data-en="All PDF types">Tüm PDF türleri</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-tr="Bizi Takip Edin" data-en="Follow Us">Bizi Takip Edin</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-tr="Dil / Language" data-en="Language / Dil">Dil / Language</h4>
+                    <div class="language-selector">
+                        <button id="langToggle" class="lang-toggle-btn" title="Change language">
+                            <i class="fa-solid fa-globe"></i>
+                            <span id="langText">Türkçe</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MNFORGE.PDF. <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="convert-from-pdf.js"></script>
+    
+    <script>
+        // Update page content based on language
+        function updatePageContent(lang) {
+            const elements = document.querySelectorAll('[data-tr], [data-en]');
+            elements.forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+            if (lang === 'en') {
+                document.title = 'Convert PDF to Word - MNFORGE.PDF';
+            } else {
+                document.title = 'PDF\'den Word\'e Dönüştür - MNFORGE.PDF';
+            }
+        }
+        
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading spinner
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            if (loadingSpinner) {
+                loadingSpinner.style.display = 'none';
+            }
+            
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            const sidebarClose = document.getElementById('sidebarClose');
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                });
+            }
+            
+            if (sidebarClose) {
+                sidebarClose.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                });
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
